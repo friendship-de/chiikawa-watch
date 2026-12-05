@@ -38,4 +38,4 @@ while True:
   except Exception as ex:
     print('error', ex)
   if time.time() - start + 60 > LOOP: break
-  time.sleep(60)
+  time.sleep(int(os.environ.get("INTERVAL", "30")))
