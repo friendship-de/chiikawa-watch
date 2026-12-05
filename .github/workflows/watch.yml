@@ -13,12 +13,12 @@ jobs:
     timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
-      # 한 번 실행에 약 5시간 50분 동안 30초마다 확인
+      # 한 번 실행에 약 5시간 50분 동안 10초마다 확인
       - run: python3 -u watch.py
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           LOOP_SECONDS: "21000"
-          INTERVAL: "30"
+          INTERVAL: "10"
       - if: always()
         run: |
           git config user.name "watch-bot"; git config user.email "watch-bot@users.noreply.github.com"
